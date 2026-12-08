@@ -19,11 +19,23 @@
             <span><span class="status-dot" id="statusClipboard"></span>Clipboard</span>
         </div>
 
-        <div class="output empty" id="output" onclick="copyPassword()">Click "Generate" to start</div>
+        <div id="singleResultWrapper" class="single-result">
+            <div class="output empty" id="output" onclick="copyPassword()">...</div>
+        </div>
 
         <div class="actions">
             <button class="btn-generate" id="generateBtn" onclick="generate()">Generate</button>
-            <button class="btn-copy" onclick="copyPassword()">📋 Copy</button>
+            <button class="btn-copy" id="copyBtn" onclick="copyPassword()">📋 Copy</button>
+        </div>
+
+        <!-- БЛОК ДЛЯ СПИСКА ПАРОЛЕЙ (теперь он активен и стоит на нужном месте) -->
+        <div id="listSection" class="list-section">
+            <div class="list-header">
+                <span>Generated Passwords</span>
+                <span class="badge" id="listCount">0</span>
+            </div>
+            <div class="output-list" id="outputList"></div>
+            <button class="btn-copy" style="width: 100%;" onclick="copyAll()">📋 Copy All</button>
         </div>
 
         <div class="section">
@@ -79,14 +91,6 @@
             <div class="range-info">
                 <span>1</span>
                 <span>100</span>
-            </div>
-        </div>
-
-        <div class="section" id="listSection" style="display:none;">
-            <label>Generated Passwords <span class="badge" id="listCount">0</span></label>
-            <div class="output-list" id="outputList"></div>
-            <div class="row" style="margin-top: 8px;">
-                <button class="btn-copy" onclick="copyAll()">📋 Copy All</button>
             </div>
         </div>
 

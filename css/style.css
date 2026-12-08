@@ -4,51 +4,32 @@
 :root {
     /* Base colors */
     --color-bg: #0B1F3A;
-    /* Main background (dark navy) */
     --color-surface: #172033;
-    /* Card / container surface */
     --color-surface-alt: #0F2545;
-    /* Slightly lighter surface for hover states */
 
     /* Text colors */
     --color-text: #F7F8FA;
-    /* Primary text (near white) */
     --color-text-muted: #B0B0B0;
-    /* Secondary / muted text */
     --color-text-dim: #888;
-    /* Status bar text */
     --color-text-faint: #666;
-    /* Hints, placeholders, dots */
     --color-text-ghost: #555;
-    /* Empty output text */
 
     /* Accent colors */
     --color-accent: #E9A23B;
-    /* Primary accent (amber/orange) */
     --color-accent-hover: #F2C66D;
-    /* Accent hover (lighter gold) */
     --color-accent-heading: #F2C66D;
-    /* Headings, warning text */
     --color-accent-output: #F8E9A0;
-    /* Generated password text (pale yellow) */
 
     /* Border colors */
     --color-border: #173A5E;
-    /* Default border (steel blue) */
     --color-border-hover: #1F4A78;
-    /* Border hover (lighter steel) */
 
     /* Semantic / status colors */
     --color-success: #4CAF50;
-    /* Success green */
     --color-success-dark: #2E7D32;
-    /* Strong password green */
     --color-danger: #D32F2F;
-    /* Error red */
     --color-danger-light: #FF8A80;
-    /* Error text on dark bg */
     --color-warning: #E9A23B;
-    /* Warning amber */
 
     /* Shadow */
     --shadow-container: 0 20px 60px rgba(0, 0, 0, 0.5);
@@ -56,9 +37,6 @@
     /* Warning box backgrounds */
     --color-warning-bg: rgba(233, 162, 59, 0.1);
     --color-danger-bg: rgba(211, 47, 47, 0.1);
-
-    /* Toast text */
-    --color-toast-text: #ffffff;
 }
 
 /* ===============================
@@ -137,6 +115,11 @@ h1 {
 /* ===============================
    Output display
    =============================== */
+.single-result {
+    display: block;
+    margin-bottom: 12px;
+}
+
 .output {
     background: var(--color-bg);
     border: 2px solid var(--color-border);
@@ -148,7 +131,6 @@ h1 {
     min-height: 60px;
     display: flex;
     align-items: center;
-    margin-bottom: 12px;
     color: var(--color-accent-output);
     cursor: pointer;
     transition: border-color 0.2s;
@@ -261,10 +243,6 @@ button:disabled {
     border-color: var(--color-accent);
 }
 
-.input-text.invalid {
-    border-color: var(--color-danger);
-}
-
 input[type="range"] {
     width: 100%;
     accent-color: var(--color-accent);
@@ -349,6 +327,73 @@ input[type="range"] {
 }
 
 /* ===============================
+   Password list (NEW)
+   =============================== */
+.list-section {
+    display: none;
+    /* JS will toggle this to block */
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.output-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 240px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+    padding-right: 4px;
+}
+
+.pwd-item {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--color-accent-output);
+    cursor: pointer;
+    transition: all 0.2s;
+    word-break: break-all;
+}
+
+.pwd-item:hover {
+    border-color: var(--color-accent);
+    background: var(--color-surface-alt);
+}
+
+.pwd-item.copied {
+    border-color: var(--color-success);
+    color: var(--color-success);
+}
+
+/* ===============================
    Toast notifications
    =============================== */
 .toast {
@@ -357,7 +402,7 @@ input[type="range"] {
     left: 50%;
     transform: translateX(-50%) translateY(100px);
     background: var(--color-success);
-    color: var(--color-toast-text);
+    color: var(--color-text);
     padding: 12px 24px;
     border-radius: 8px;
     font-size: 14px;
@@ -441,53 +486,6 @@ input[type="range"] {
 
 .row>* {
     flex: 1;
-}
-
-/* ===============================
-   Password list
-   =============================== */
-.output-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 240px;
-    overflow-y: auto;
-    margin-bottom: 12px;
-    padding-right: 4px;
-}
-
-.pwd-item {
-    background: var(--color-bg);
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    padding: 10px 12px;
-    font-family: 'Courier New', monospace;
-    font-size: 14px;
-    color: var(--color-accent-output);
-    cursor: pointer;
-    transition: all 0.2s;
-    word-break: break-all;
-}
-
-.pwd-item:hover {
-    border-color: var(--color-accent);
-    background: var(--color-surface-alt);
-}
-
-.pwd-item.copied {
-    border-color: var(--color-success);
-    color: var(--color-success);
-}
-
-.badge {
-    display: inline-block;
-    background: var(--color-border);
-    color: var(--color-text-muted);
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-left: 8px;
-    font-weight: 400;
 }
 
 /* ===============================

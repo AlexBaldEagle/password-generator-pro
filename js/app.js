@@ -62,7 +62,15 @@ async function generate() {
 
         Logger.info('Generated', { count: passwords.length });
 
+        const singleWrapper = document.getElementById('singleResultWrapper');
+        const listSection = document.getElementById('listSection');
+        const copyBtn = document.getElementById('copyBtn');
+
         if (count === 1) {
+            singleWrapper.style.display = 'block';
+            listSection.style.display = 'none';
+            copyBtn.style.display = 'block';
+
             const p = passwords[0];
             const output = document.getElementById('output');
             output.textContent = p.value;
@@ -87,10 +95,12 @@ async function generate() {
             }
 
             updateStats(p.value, length);
-            document.getElementById('listSection').style.display = 'none';
+
         } else {
-            document.getElementById('output').textContent = `Generated: ${passwords.length}`;
-            document.getElementById('output').classList.remove('empty');
+            singleWrapper.style.display = 'none';
+            listSection.style.display = 'block';
+            copyBtn.style.display = 'none';
+
             document.getElementById('pwnedCheck').textContent = '— (batch mode)';
             document.getElementById('pwnedCheck').style.color = '#B0B0B0';
             document.getElementById('warningBox').classList.remove('show');
@@ -115,11 +125,9 @@ async function generate() {
 function renderList(passwords) {
     try {
         const list = document.getElementById('outputList');
-        const section = document.getElementById('listSection');
         const badge = document.getElementById('listCount');
 
         list.innerHTML = '';
-        section.style.display = 'block';
         badge.textContent = passwords.length;
 
         passwords.forEach((p, i) => {
@@ -201,9 +209,12 @@ function updateLength() {
     const length = document.getElementById('length').value;
     document.getElementById('lengthValue').textContent = length;
 
-    const output = document.getElementById('output');
-    if (!output.classList.contains('empty') && document.getElementById('listSection').style.display !== 'block') {
-        updateStats(output.textContent, parseInt(length));
+    const singleWrapper = document.getElementById('singleResultWrapper');
+    if (singleWrapper && singleWrapper.style.display !== 'none') {
+        const output = document.getElementById('output');
+        if (!output.classList.contains('empty')) {
+            updateStats(output.textContent, parseInt(length));
+        }
     }
 }
 
@@ -222,8 +233,12 @@ function updateStats(password, length) {
         const crackTime = formatTime(seconds);
 
         document.getElementById('entropy').textContent = entropy.toFixed(1) + ' bits';
-        document.getElementById('combinations').textContent = formatBigNumber(combinations);
-        document.getElementById('crackTime').textContent = crackTime;
+        if (document.getElementById('combinations')) {
+            document.getElementById('combinations').textContent = formatBigNumber(combinations);
+        }
+        if (document.getElementById('crackTime')) {
+            document.getElementById('crackTime').textContent = crackTime;
+        }
 
         updateStrength(entropy);
     } catch (e) {
@@ -291,7 +306,7 @@ function showToast(message, type = 'success') {
 
 function toggleLog() {
     const panel = document.getElementById('logPanel');
-    panel.classList.toggle('show');
+    if (panel) panel.classList.toggle('show');
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
